@@ -26,7 +26,7 @@ The following threats are considered:
 - Loss of authentication devices
 - Tenant-wide lockout scenarios
 
-Each of these is threat vectors are mitigated by one or more of the features of properly configured Emergency Access Accounts. Not covered in Microsoft best practice is the accidental account deletion/modification which I have added and is being controlled by Restricted Management Administrative Units. Check that section out for more detail!
+Each of these is threat vectors are mitigated by one or more of the features of properly configured Emergency Access Accounts. **Not covered in Microsoft best practice is the accidental account deletion/modification which I have added and is being controlled by Restricted Management Administrative Units. Check that section out for more detail!**
 
 ---
 
