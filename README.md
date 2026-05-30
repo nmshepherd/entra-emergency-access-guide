@@ -223,7 +223,7 @@ This will stop any admin other that the user administrators with this AU scope f
 
 ## Monitoring and Alerting
 
-<To be filled in>
+<To be filled in
 
 # Risk Reduction and Security Benefits
 
