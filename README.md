@@ -199,7 +199,7 @@ If you're using just two emergency access accounts like most non global enterpri
 Create a dedicated administrative unit and select the restricted management on the creation page. (This requires P1 license for each administrator)
 
 ```
-Emergency Access Protection AU
+AU-EmergencyAccess
 ```
 
 Place all emergency access accounts inside the administraive unit and configure all emergency access account and the solution owner as a user administrator of this AU. (Solution owner is the person responsible for creating and maintaining the emergency access accounts.)
@@ -218,6 +218,26 @@ I'd recommend using a log analystics workspace to configure these alerts. To do 
 - In Entra, configure diagnostics setting so send sign-in logs and audit logs to this workspace.
 - Create an action group with contact details of users who need to be alerted (Email/SMS/Push/Voice)
 - Create an alert using KQL for each type log you wish to alert on. (sign-ins, account modifications, role changes etc)
+
+## Conditional Access Policy Exclusion
+
+Go through each of your conditional access polices and add both users (or group) under excluded users. When you test later, confirm in Sign-in logs that no conditional access policies applied.
+
+If you're using conditional access policies-as-code, you can do this programically in your given repository. 
+
+## Global administrator Role Assignment
+
+Once you've completed all other steps and these accounts are ready to go, assign them Global Administrator via the roles section in Entra. Ensure you don't create or add to a scope.
+
+## Testing and Validation
+
+Test out every variation of sign-in and moditfication that could or should trigger an alert. This is the stage where you'll catch anything missed so don't skip it. This will likely trigger multiple alerts so ensure every user who gets notified is aware beforehand. Review and iterate until satified. 
+
+## Documentation
+
+Create documentation on how you've configured these alerts, store it somewhere secure and mark it with the appropriate level of document protection. 
+
+You'll also want to create a runbook and provide it to your Emergency Access users so they are familiar with how to use them. Nothing is better than a dry run for understanding so I'd encourage you to allow every user who has access to these accounts to run through a test run. 
 
 ---
 
