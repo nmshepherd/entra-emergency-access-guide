@@ -36,6 +36,10 @@ This reduces dependency on external identity providers and minimises authenticat
 **Reference:**  
 https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#create-emergency-access-accounts
 
+---
+
+## Authentication, Permissions and Security
+
 ### Permanent Global Administrator Assignment
 
 Assign the **Global Administrator** role permanently to emergency access accounts.
@@ -45,10 +49,6 @@ Do **not** use Privileged Identity Management (PIM) for these accounts, as emerg
 ### No Individual Ownership
 
 Emergency access accounts must not be associated with a specific employee, administrator, or service owner. Ownership should remain organisational rather than personal.
-
----
-
-## Authentication and Security
 
 ### Phishing-Resistant MFA
 
