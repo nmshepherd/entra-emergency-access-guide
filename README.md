@@ -237,7 +237,7 @@ I'd recommend using a log analystics workspace to configure these alerts. To do 
 - Create or use an Azure subscription
 - Create a resource group
 - Create a log analytics workspace
-- In Entra, configure diagnostics setting so send sign-in logs and audit logs to this workspace.
+- In Entra, configure diagnostics setting to send sign-in logs and audit logs to this workspace.
 - Create an action group with contact details of users who need to be alerted (Email/SMS/Push/Voice)
 - Create an alert using KQL for each type log you wish to alert on. (sign-ins, account modifications, role changes etc)
 
