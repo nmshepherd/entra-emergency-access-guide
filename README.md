@@ -214,7 +214,7 @@ For the TOTP, I'd recommend a service that offers a secure shared TOTP solution 
 
 ## Emergency Access Security Group
 
-If you're using just two emergency access accounts like most non global enterprises, personally I'd skip this step. Excluding two seperate accounts from conditional access and other policies is effectively the same amount of effort and excluding one group. If you've got more than two or might expand, you should set this up now.
+If you're using just two emergency access accounts like most non-global enterprises, personally I'd skip this step. Excluding two seperate accounts from conditional access and other policies is effectively the same amount of effort and excluding one group. If you've got more than two accounts or might expand to more, you should set this up now.
 
 ## Restricted Management Administrative Unit
 
