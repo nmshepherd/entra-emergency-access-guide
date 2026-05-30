@@ -201,36 +201,28 @@ If you're using just two emergency access accounts like most non global enterpri
 
 ## Restricted Management Administrative Unit
 
-Create a dedicated Administrative Unit and select the restricted management on the creation page. (This requires P1 license for each administrator)
+Create a dedicated administrative unit and select the restricted management on the creation page. (This requires P1 license for each administrator)
 
 ```
 Emergency Access Protection AU
 ```
 
-Place all emergency access accounts inside the administraive unit and configure each emergency access account as a user administrator of this AU and your solution owner. (Solution owner is the person responsible for creating and maintaining the emergency access accounts.)
+Place all emergency access accounts inside the administraive unit and configure all emergency access account and the solution owner as a user administrator of this AU. (Solution owner is the person responsible for creating and maintaining the emergency access accounts.)
 
-This will stop any admin other that the user administrators with this AU scope from deleting these accounts including other global administrators. (Other global administrators and privilege role administrators will be able to add themselves to this AU if they want but requires additional effort and you can alert on that.)
+This will stop any admin other that the user administrators with this AU scope from modifying/deleting these accounts including other global administrators. (Other global administrators and privilege role administrators will be able to add themselves to this AU if they want but requires additional effort and you can alert on that.)
 
 ## Monitoring and Alerting
 
-<To be filled in
+You should configure this into your current alerting procedure where possible. These alerts should be in real time and the recipients of these alerts should be notified in no uncertain terms.
 
-# Risk Reduction and Security Benefits
+I'd recommend using a log analystics workspace to configure these alerts. To do this from scratch you'll need to complete these steps.
 
-The implementation described in this repository helps mitigate several common risks.
-
-| Risk | Mitigation |
-|--------|------------|
-| Conditional Access lockout | Emergency accounts excluded from all Conditional Access policies |
-| MFA outage | Independent authentication methods available |
-| Federation failure | Cloud-only accounts using onmicrosoft.com domain |
-| PIM outage | Permanent Global Administrator assignment |
-| Security key loss | Secondary authentication method available |
-| Credential compromise | Phishing-resistant MFA and monitoring |
-| Accidental account deletion | Restricted Management Administrative Unit |
-| Accidental account modification | Restricted Management Administrative Unit |
-| Administrator error | Dedicated security group and documented procedures |
-| Insider threat | Alerting, auditing, and restricted administration |
+- Create or use an Azure subscription
+- Create a resource group
+- Create a log analytics workspace
+- In Entra, configure diagnostics setting so send sign-in logs and audit logs to this workspace.
+- Create an action group with contact details of users who need to be alerted (emails, phone numbers)
+- Create an alert using KQL for each type log you wish to alert on. (sign-ins, account modifications, role changes etc)
 
 ---
 
