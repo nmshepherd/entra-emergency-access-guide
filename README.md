@@ -8,6 +8,28 @@ The goal of this repository is to provide a secure, resilient, and auditable imp
 
 ---
 
+# Threat Model
+
+Emergency Access Accounts exist to maintain tenant access during security incidents, service outages or administrative failures. 
+
+The following threats are considered:
+
+- Conditional Access misconfiguration
+- MFA system failures
+- Identity provider outages
+- Federation failures
+- Privileged Identity Management outages
+- Administrative account compromise
+- Accidental account deletion
+- Accidental account modification
+- Malicious insider activity
+- Loss of authentication devices
+- Tenant-wide lockout scenarios
+
+Each of these is threat vectors are mitigated by one or more of the features of properly configured Emergency Access Accounts. Not covered in Microsoft best practice is the accidental account deletion/modification which I have added and is being controlled by Restricted Management Administrative Units. Check that section out for more detail!
+
+---
+
 # Microsoft Best Pracices - Entra Emergency Access Accounts
 
 ## Purpose
