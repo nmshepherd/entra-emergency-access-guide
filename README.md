@@ -12,7 +12,7 @@ The goal of this repository is to provide a secure, resilient, and auditable imp
 
 ## Purpose
 
-Emergency access accounts (also known as "break glass" accounts) provide administrative access to Microsoft Entra ID during scenarios where standard administrative accounts are unavailable. These accounts should only be used during genuine emergency situations and must be protected with additional controls.
+These are the best practices outlined by Microsoft for Emergency Access accounts. You should be familiar with these concepts and use them as a starting point to configure your Emergency Access accounts with the desired trade offs that suit your security practice. 
 
 ---
 
