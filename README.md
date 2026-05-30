@@ -158,6 +158,7 @@ Any use of an emergency access account should trigger a formal review to confirm
 ---
 
 **References:**
+
 https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#create-emergency-access-accounts
 https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#configuration-requirements
 https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#store-account-credentials-safely
