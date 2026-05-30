@@ -178,7 +178,7 @@ Create two Emergency Access Accounts that are cloud only:
 - emergencyadmin01@tenant.onmicrosoft.com
 - emergencyadmin02@tenant.onmicrosoft.com
 
-Configure the password to be complex, randomly generated and not expire. I'd also advise removing any character that could be questionable if required to type such as captial I, l, O or 0. 
+Configure the password to be complex, randomly generated and not expire. I'd also advise removing any character that could be questionable if required to type such as I, l, O or 0. 
 
 ## Authentication Configuration
 
