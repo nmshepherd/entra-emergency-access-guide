@@ -33,9 +33,6 @@ Emergency access accounts should:
 
 This reduces dependency on external identity providers and minimises authentication failure scenarios.
 
-**Reference:**  
-https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#create-emergency-access-accounts
-
 ---
 
 ## Authentication, Permissions and Security
@@ -59,9 +56,6 @@ Protect emergency access accounts using phishing-resistant authentication method
 
 Avoid reliance on weaker authentication mechanisms wherever possible.
 
-**Reference:**  
-https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#create-emergency-access-accounts
-
 ### Authentication Independence
 
 Emergency access accounts should use authentication methods that are independent of those used by day-to-day administrator accounts.
@@ -74,9 +68,6 @@ Emergency access accounts should only be used from highly secure administrative 
 
 - Privileged Access Workstations (PAWs)
 - Dedicated administrative devices
-
-**Reference:**  
-https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#configuration-requirements
 
 ---
 
@@ -92,9 +83,6 @@ Emergency access account credentials and recovery materials should be stored in:
 
 This protects against both physical loss and site-specific disasters.
 
-**Reference:**  
-https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#store-account-credentials-safely
-
 ---
 
 ## Conditional Access
@@ -104,9 +92,6 @@ https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/secur
 Create a dedicated security group for emergency access accounts and exclude this group from **all Conditional Access policies**.
 
 Emergency access accounts should not be directly targeted by Conditional Access controls, ensuring access remains available during policy misconfigurations or service disruptions.
-
-**Reference:**  
-https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#conditional-access-considerations
 
 ---
 
@@ -123,9 +108,6 @@ Implement monitoring and alerting for:
 - Credential or authentication method changes
 
 Alerts should be generated in real time and sent to the appropriate security and operational teams.
-
-**Reference:**  
-https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#monitor-sign-in-and-audit-logs
 
 ---
 
@@ -156,9 +138,6 @@ Any use of an emergency access account should trigger a formal review to confirm
 - Actions taken were appropriate.
 - Any lessons learned are documented.
 
-**Reference:**  
-https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#auditability-and-compliance
-
 ---
 
 ## Summary Checklist
@@ -175,6 +154,16 @@ https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/secur
 - [ ] Configure real-time monitoring and alerting.
 - [ ] Test accounts at least every 90 days.
 - [ ] Conduct a post-incident review after every use.
+
+---
+
+**References:**
+https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#create-emergency-access-accounts
+https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#configuration-requirements
+https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#store-account-credentials-safely
+https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#conditional-access-considerations
+https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#monitor-sign-in-and-audit-logs
+https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#auditability-and-compliance
 
 ---
 
