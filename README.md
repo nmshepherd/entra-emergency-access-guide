@@ -279,5 +279,6 @@ The implementation described in this repository helps mitigate several common ri
 | Credential compromise | Phishing-resistant MFA and monitoring |
 | Accidental account deletion | Restricted Management Administrative Unit |
 | Accidental account modification | Restricted Management Administrative Unit |
-| Administrator error | Dedicated security group and documented procedures |
-| Insider threat | Alerting, auditing, and restricted administration |
+| Administrative account compromise | Restricted Management Administrative Unit |
+| Insider threat | Alerting, auditing, and Restricted Management Administrative Unit |
+
