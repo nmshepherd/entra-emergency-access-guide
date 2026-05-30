@@ -241,6 +241,8 @@ I'd recommend using a log analystics workspace to configure these alerts. To do 
 - Create an action group with contact details of users who need to be alerted (Email/SMS/Push/Voice)
 - Create an alert using KQL for each type log you wish to alert on. (sign-ins, account modifications, role changes etc)
 
+This is a high level overview of what is needed. I'd recommend Microsoft's documentation and other KQL support resources to properly configure these alerts.
+
 ## Conditional Access Policy Exclusion
 
 Go through each of your conditional access polices and add both users (or group) under excluded users. When you test later, confirm in Sign-in logs that no conditional access policies applied.
@@ -253,13 +255,13 @@ Once you've completed all other steps and these accounts are ready to go, assign
 
 ## Testing and Validation
 
-Test out every variation of sign-in and moditfication that could or should trigger an alert. This is the stage where you'll catch anything missed so don't skip it. This will likely trigger multiple alerts so ensure every user who gets notified is aware beforehand. Review and iterate until satified. 
+Test out every variation of sign-in and moditfication that could or should trigger an alert. This is the stage where you'll catch anything missed so don't skip it! This will likely trigger multiple alerts so ensure every user who gets notified is aware beforehand. Review and iterate until satified. 
 
 ## Documentation
 
 Create documentation on how you've configured these alerts, store it somewhere secure and mark it with the appropriate level of document protection. 
 
-You'll also want to create a runbook and provide it to your Emergency Access users so they are familiar with how to use them. Nothing is better than a dry run for understanding so I'd encourage you to allow every user who has access to these accounts to run through a test run. 
+You'll also want to create a runbook and provide it to your Emergency Access users so they are familiar with how to use them. Nothing is better than a dry run to really cement the understanding so I'd encourage you to allow each user who has access to these accounts to go through a test run. 
 
 ---
 
