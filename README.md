@@ -157,14 +157,9 @@ Any use of an emergency access account should trigger a formal review to confirm
 
 ---
 
-**References:**
+**Reference:**
 
-https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#create-emergency-access-accounts
-https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#configuration-requirements
-https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#store-account-credentials-safely
-https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#conditional-access-considerations
-https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#monitor-sign-in-and-audit-logs
-https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access#auditability-and-compliance
+https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access
 
 ---
 
@@ -221,7 +216,7 @@ I'd recommend using a log analystics workspace to configure these alerts. To do 
 - Create a resource group
 - Create a log analytics workspace
 - In Entra, configure diagnostics setting so send sign-in logs and audit logs to this workspace.
-- Create an action group with contact details of users who need to be alerted (emails, phone numbers)
+- Create an action group with contact details of users who need to be alerted (Email/SMS/Push/Voice)
 - Create an alert using KQL for each type log you wish to alert on. (sign-ins, account modifications, role changes etc)
 
 ---
