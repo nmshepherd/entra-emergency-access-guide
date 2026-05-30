@@ -1,3 +1,13 @@
+# Microsoft Entra Emergency Access Accounts
+
+## Overview
+
+This repository provides guidance, configuration recommendations, and operational procedures for implementing Microsoft Entra Emergency Access Accounts (commonly known as "Break Glass" accounts).
+
+The goal of this repository is to provide a secure, resilient, and auditable implementation aligned with Microsoft recommendations while incorporating additional operational safeguards.
+
+---
+
 # Microsoft Best Pracices - Entra Emergency Access Accounts
 
 ## Purpose
@@ -165,3 +175,88 @@ https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/secur
 - [ ] Configure real-time monitoring and alerting.
 - [ ] Test accounts at least every 90 days.
 - [ ] Conduct a post-incident review after every use.
+
+---
+
+# Recommended Implementation
+
+
+## Account Configuration
+
+Create two Emergency Access Accounts that are cloud only:
+
+- emergencyadmin01@tenant.onmicrosoft.com
+- emergencyadmin02@tenant.onmicrosoft.com
+
+Configure the password to be complex, randomly generated and not expire. I'd also advise removing any character that could be questionable if required to type such as captial I, l, O or 0. 
+
+## Authentication Configuration
+
+Configure each account with:
+
+### Primary Authentication
+
+- FIDO2 Security Key
+
+### Secondary Authentication
+
+- Backup FIDO2 Security Key
+- Time-Based One Time Password (TOTP)
+
+For the TOTP, I'd recommend a service that offers a secure shared TOTP solution that is accessible to all users who have access to the emergency access accounts such as Bitwarden. 
+
+## Emergency Access Security Group
+
+If you're using just two emergency access accounts like most non global enterprises, personally I'd skip this step. Excluding two seperate accounts from conditional access and other policies is effectively the same amount of effort and excluding one group. If you've got more than two or might expand, you should set this up now.
+
+## Restricted Management Administrative Unit
+
+Create a dedicated Administrative Unit and select the restricted management on the creation page. (This requires P1 license for each administrator)
+
+```
+Emergency Access Protection AU
+```
+
+Place all emergency access accounts inside the administraive unit and configure each emergency access account as a user administrator of this AU and your solution owner. (Solution owner is the person responsible for creating and maintaining the emergency access accounts.)
+
+This will stop any admin other that the user administrators with this AU scope from deleting these accounts including other global administrators. (Other global administrators and privilege role administrators will be able to add themselves to this AU if they want but requires additional effort and you can alert on that.)
+
+## Monitoring and Alerting
+
+<To be filled in>
+
+# Risk Reduction and Security Benefits
+
+The implementation described in this repository helps mitigate several common risks.
+
+| Risk | Mitigation |
+|--------|------------|
+| Conditional Access lockout | Emergency accounts excluded from all Conditional Access policies |
+| MFA outage | Independent authentication methods available |
+| Federation failure | Cloud-only accounts using onmicrosoft.com domain |
+| PIM outage | Permanent Global Administrator assignment |
+| Security key loss | Secondary authentication method available |
+| Credential compromise | Phishing-resistant MFA and monitoring |
+| Accidental account deletion | Restricted Management Administrative Unit |
+| Accidental account modification | Restricted Management Administrative Unit |
+| Administrator error | Dedicated security group and documented procedures |
+| Insider threat | Alerting, auditing, and restricted administration |
+
+---
+
+# Risk Reduction and Security Benefits
+
+The implementation described in this repository helps mitigate several common risks.
+
+| Risk | Mitigation |
+|--------|------------|
+| Conditional Access lockout | Emergency accounts excluded from all Conditional Access policies |
+| MFA outage | Independent authentication methods available |
+| Federation failure | Cloud-only accounts using onmicrosoft.com domain |
+| PIM outage | Permanent Global Administrator assignment |
+| Security key loss | Secondary authentication method available |
+| Credential compromise | Phishing-resistant MFA and monitoring |
+| Accidental account deletion | Restricted Management Administrative Unit |
+| Accidental account modification | Restricted Management Administrative Unit |
+| Administrator error | Dedicated security group and documented procedures |
+| Insider threat | Alerting, auditing, and restricted administration |
