@@ -1,4 +1,4 @@
-# Microsoft Entra Emergency Access Account Best Practices
+# Microsoft Best Pracices - Entra Emergency Access Accounts
 
 ## Purpose
 
