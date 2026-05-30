@@ -1,9 +1,3 @@
-# emergency-access-accounts
-Microsoft Entra Emergency Access (Break Glass) account design, governance, monitoring, and operational documentation.
-
-Microsoft Entra Emergency Access Account Best Practices
-Purpose
-
 # Microsoft Entra Emergency Access Account Best Practices
 
 ## Purpose
