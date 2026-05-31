@@ -24,13 +24,13 @@ The following threats are considered:
 - Loss of authentication devices
 - Tenant-wide lockout scenarios
 
-Each of these is threat vectors are mitigated by one or more of the features of properly configured Emergency Access Accounts.
+Each of these threat vectors are mitigated by one or more of the features of properly configured Emergency Access Accounts.
 
 > **Note:** Accidental account deletion and modification are not covered in the standard Microsoft best practice guidance. This implementation addresses these risks through the use of **Restricted Management Administrative Units (RMAUs)**, which prevent unauthorised modification or deletion by any administrator, including other Global Administrators. See the [Restricted Management Administrative Unit](#restricted-management-administrative-unit) section for full details.
 
 ---
 
-# Microsoft Best Pracices - Entra Emergency Access Accounts
+# Microsoft Best Practices - Entra Emergency Access Accounts
 
 ## Purpose
 
@@ -217,7 +217,7 @@ A secure shared TOTP solution accessible to all authorised emergency access user
 
 ## Emergency Access Security Group
 
-If you're using just two emergency access accounts like most non-global enterprises, personally I'd skip this step. Excluding two seperate accounts from conditional access and other policies is effectively the same amount of effort as excluding one group. If you've got more than two accounts or might expand to more, you should set this up now.
+If you're using just two emergency access accounts like most non-global enterprises, personally I'd skip this step. Excluding two separate accounts from conditional access and other policies is effectively the same amount of effort as excluding one group. If you've got more than two accounts or might expand to more, you should set this up now.
 
 ## Restricted Management Administrative Unit
 
@@ -227,7 +227,7 @@ If you're using just two emergency access accounts like most non-global enterpri
 AU-EmergencyAccess
 ```
 
-Place all emergency access accounts inside the administraive unit and configure all emergency access account and the solution owner as a user administrator of this AU. (Solution owner is the person responsible for creating and maintaining the emergency access accounts.)
+Place all emergency access accounts inside the administraive unit and configure all emergency access accounts and the solution owner as a user administrator of this AU. (Solution owner is the person responsible for creating and maintaining the emergency access accounts.)
 
 This prevents any administrator other than the User Administrators scoped to this AU from modifying or deleting these accounts, including other Global Administrators.
 
@@ -259,7 +259,7 @@ Once all other configuration steps are complete and the accounts are ready for u
 
 ## Testing and Validation
 
-Test every variation of sign-in and moditfication that could or should trigger an alert. This step is critical and should not be missed. It is where configuration gaps are most likely to be identified.
+Test every variation of sign-in and modification that could or should trigger an alert. This step is critical and should not be missed. It is where configuration gaps are most likely to be identified.
 
 Conduct a supervised dry run with each authorised user to ensure familiarity with the emergency access process. Ensure they have access to the runbook listed below.
 
