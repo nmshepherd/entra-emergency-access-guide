@@ -289,9 +289,7 @@ The implementation described in this repository helps mitigate several common ri
 | Insider threat | Alerting, auditing, and Restricted Management Administrative Unit |
 
 ## Compliance Alignment
-
 This implementation supports controls aligned with the following industry frameworks:
-
 |
  Framework 
 |
@@ -330,3 +328,4 @@ SOC 2
 |
  CC6.1 — Logical and Physical Access Controls 
 |
+
