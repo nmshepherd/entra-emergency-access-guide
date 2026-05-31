@@ -1,6 +1,6 @@
 # Microsoft Entra Emergency Access Accounts
 
-> This repository provides a complete reference architecture for implementing Microsoft Entra Emergency Access ("Break Glass") accounts. It covers threat modelling, Microsoft best practices, a recommended implementation incorporating Restricted Management Administrative Units, and operational procedures for monitoring, testing, and incident response. This implementation supports controls aligned with NIST SP 800-63B, ISO 27001 Annex A.9, and CIS Controls 5 and 6.
+This repository provides a complete reference architecture for implementing Microsoft Entra Emergency Access ("Break Glass") accounts. It covers threat modelling, Microsoft best practices, a recommended implementation incorporating Restricted Management Administrative Units, and operational procedures for monitoring, testing, and incident response. This implementation supports controls aligned with NIST SP 800-63B, ISO 27001 Annex A.9, and CIS Controls 5 and 6.
 
 **Last Updated:** May 2026
 
