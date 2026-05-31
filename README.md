@@ -221,7 +221,7 @@ If you're using just two emergency access accounts like most non-global enterpri
 
 ## Restricted Management Administrative Unit
 
-> **This is an extended protection beyond the standard Microsoft baseline.** Restricted Management Administrative Units (RMAU) prevent any administrator, including other Global Administrators, from modifying or deleting emergency access accounts without explicit scope. This mitigates risks of accidental deletion, accidental modification, and insider threats that are not addressed by the default Microsoft guidance.
+**This is an extended protection beyond the standard Microsoft baseline.** Restricted Management Administrative Units (RMAU) prevent any administrator, including other Global Administrators, from modifying or deleting emergency access accounts without explicit scope. This mitigates risks of accidental deletion, accidental modification, and insider threats that are not addressed by the default Microsoft guidance.
 
 ```
 AU-EmergencyAccess
