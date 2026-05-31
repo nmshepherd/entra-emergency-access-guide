@@ -299,3 +299,11 @@ This implementation supports controls aligned with the following industry framew
 | **ISO 27001** | Annex A.9 — Access Control |
 | **CIS Controls v8** | Control 5 (Account Management), Control 6 (Access Control Management) |
 | **SOC 2** | CC6.1 — Logical and Physical Access Controls |
+
+---
+
+<div align="center">
+
+**Built by Nathan Shepherd** · [LinkedIn](https://uk.linkedin.com/in/nathan-marcus-shepherd) · [Portfolio Hub](https://github.com/nmshepherd)
+
+</div>
