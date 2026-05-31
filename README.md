@@ -330,4 +330,3 @@ SOC 2
 |
  CC6.1 — Logical and Physical Access Controls 
 |
-
