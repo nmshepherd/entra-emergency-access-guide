@@ -193,7 +193,7 @@ This section provides a step-by-step implementation guide that builds on the Mic
 
 ## Account Configuration
 
-Create two Emergency Access Accounts that are cloud only. It is advised that these names clearly show what the account is for so using some variation of "emergency" or "break-glass" is typical. An example would be:
+Create two Emergency Access Accounts that are cloud only. It is advised that these names clearly show what the account is for so using some variation of "emergency" or "break-glass" is typical. An example of this would be:
 
 - emergencyadmin01@tenant.onmicrosoft.com
 - emergencyadmin02@tenant.onmicrosoft.com
@@ -223,50 +223,51 @@ If you're using just two emergency access accounts like most non-global enterpri
 
 > **This is an extended protection beyond the standard Microsoft baseline.** Restricted Management Administrative Units (RMAU) prevent any administrator, including other Global Administrators, from modifying or deleting emergency access accounts without explicit scope. This mitigates risks of accidental deletion, accidental modification, and insider threats that are not addressed by the default Microsoft guidance.
 
->**Note:** Global Administrators or Privileged Role Administrators are able to add themselves to this RMAU however this would have to be intentional and you can set up alerting on this as well.
-
 ```
 AU-EmergencyAccess
 ```
 
 Place all emergency access accounts inside the administraive unit and configure all emergency access account and the solution owner as a user administrator of this AU. (Solution owner is the person responsible for creating and maintaining the emergency access accounts.)
 
-This will stop any admin other that the user administrators with this AU scope from modifying/deleting these accounts including other global administrators. (Other global administrators and privilege role administrators will be able to add themselves to this AU if they want but requires additional effort and you can alert on that.)
+This prevents any administrator other than the User Administrators scoped to this AU from modifying or deleting these accounts, including other Global Administrators.
+
+> **Note:** Global Administrators and Privileged Role Administrators retain the ability to add themselves to this RMAU, but doing so requires additional deliberate effort and can be monitored and alerted upon.
 
 ## Monitoring and Alerting
 
-You should configure this into your current alerting procedure where possible. These alerts should be in real time and the recipients of these alerts should be notified in no uncertain terms.
+Emergency access account activity should be integrated into the existing alerting infrastructure where possible. Alerts should be generated in real time, and recipients should be notified through high-priority channels.
 
-I'd recommend using a log analystics workspace to configure these alerts. To do this from scratch you'll need to complete these steps.
+My recommended approach is to use an Azure Log Analytics workspace. To configure this from scratch, complete the following steps:
 
-- Create or use an Azure subscription
-- Create a resource group
-- Create a log analytics workspace
-- In Entra, configure diagnostics setting to send sign-in logs and audit logs to this workspace.
-- Create an action group with contact details of users who need to be alerted (Email/SMS/Push/Voice)
-- Create an alert using KQL for each type log you wish to alert on. (sign-ins, account modifications, role changes etc)
+- Create or use an existing Azure subscription.
+- Create a resource group.
+- Create a Log Analytics workspace.
+- In Microsoft Entra, configure diagnostic settings to send sign-in logs and audit logs to this workspace.
+- Create an action group with contact details for users who need to be alerted (Email, SMS, Push, or Voice).
+- Create alert rules using KQL for each log type to monitor (sign-ins, account modifications, role changes, etc.).
 
-This is a high level overview of what is needed. I'd recommend Microsoft's documentation and other KQL support resources to properly configure these alerts.
+This is a high-level overview of the required infrastructure. Refer to Microsoft's documentation and KQL reference resources for detailed configuration guidance.
 
 ## Conditional Access Policy Exclusion
 
-Go through each of your conditional access polices and add both users (or group) under excluded users. When you test later, confirm in Sign-in logs that no conditional access policies applied.
-
-If you're using conditional access policies-as-code, you can do this programically in your given repository. 
+Review each Conditional Access policy and add both emergency access accounts (or the dedicated security group) under excluded users. During the testing phase, confirm via the sign-in logs that no Conditional Access policies were applied to these accounts.
+If Conditional Access policies are managed as Policy as Code (PaC), these exclusions can be applied programmatically within the relevant repository.
 
 ## Global administrator Role Assignment
 
-Once you've completed all other steps and these accounts are ready to go, assign them Global Administrator via the roles section in Entra. Ensure you don't create or add to a scope.
+Once all other configuration steps are complete and the accounts are ready for use, assign the Global Administrator role via the Roles section in Microsoft Entra. Ensure the assignment is made without creating or adding to a scope.
 
 ## Testing and Validation
 
-Test out every variation of sign-in and moditfication that could or should trigger an alert. This is the stage where you'll catch anything missed so don't skip it! This will likely trigger multiple alerts so ensure every user who gets notified is aware beforehand. Review and iterate until satified. 
+Test every variation of sign-in and moditfication that could or should trigger an alert. This step is critical and should not be missed. It is where configuration gaps are most likely to be identified.
+
+Conduct a supervised dry run with each authorised user to ensure familiarity with the emergency access process. Ensure they have access to the runbook listed below.
 
 ## Documentation
 
-Create documentation on how you've configured these alerts, store it somewhere secure and mark it with the appropriate level of document protection. 
-
-You'll also want to create a runbook and provide it to your Emergency Access users so they are familiar with how to use them. Nothing is better than a dry run to really cement the understanding so I'd encourage you to allow each user who has access to these accounts to go through a test run. 
+- Create internal documentation covering the full configuration of the emergency access accounts, including authentication methods, RMAU setup, monitoring rules, and Conditional Access exclusions.
+- Store this documentation securely and apply the appropriate level of document classification and protection.
+- Create a runbook for emergency access users detailing the step-by-step process for using these accounts.
 
 ---
 
@@ -286,4 +287,45 @@ The implementation described in this repository helps mitigate several common ri
 | Accidental account modification | Restricted Management Administrative Unit |
 | Administrative account compromise | Restricted Management Administrative Unit |
 | Insider threat | Alerting, auditing, and Restricted Management Administrative Unit |
+
+## Compliance Alignment
+This implementation supports controls aligned with the following industry frameworks:
+|
+ Framework 
+|
+ Relevant Controls 
+|
+|
+-----------
+|
+-------------------
+|
+|
+**
+NIST SP 800-63B
+**
+|
+ Authentication assurance levels and phishing-resistant authenticators 
+|
+|
+**
+ISO 27001
+**
+|
+ Annex A.9 — Access Control 
+|
+|
+**
+CIS Controls v8
+**
+|
+ Control 5 (Account Management), Control 6 (Access Control Management) 
+|
+|
+**
+SOC 2
+**
+|
+ CC6.1 — Logical and Physical Access Controls 
+|
 
