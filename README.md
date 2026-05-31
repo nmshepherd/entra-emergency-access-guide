@@ -24,7 +24,7 @@ The following threats are considered:
 - Loss of authentication devices
 - Tenant-wide lockout scenarios
 
-Each of these threat vectors are mitigated by one or more of the features of properly configured Emergency Access Accounts.
+Each of these threat vectors is mitigated by one or more of the features of properly configured Emergency Access Accounts.
 
 > **Note:** Accidental account deletion and modification are not covered in the standard Microsoft best practice guidance. This implementation addresses these risks through the use of **Restricted Management Administrative Units (RMAUs)**, which prevent unauthorised modification or deletion by any administrator, including other Global Administrators. See the [Restricted Management Administrative Unit](#restricted-management-administrative-unit) section for full details.
 
@@ -217,7 +217,7 @@ A secure shared TOTP solution accessible to all authorised emergency access user
 
 ## Emergency Access Security Group
 
-If you're using just two emergency access accounts like most non-global enterprises, personally I'd skip this step. Excluding two separate accounts from conditional access and other policies is effectively the same amount of effort as excluding one group. If you've got more than two accounts or might expand to more, you should set this up now.
+For environments with only two emergency access accounts, individual account exclusion from Conditional Access and other policies achieve the same goal. For organisations managing more than two accounts, or where the number of accounts may increase over time, a dedicated security group is recommended from the outset to simplify ongoing policy management.
 
 ## Restricted Management Administrative Unit
 
@@ -227,7 +227,7 @@ If you're using just two emergency access accounts like most non-global enterpri
 AU-EmergencyAccess
 ```
 
-Place all emergency access accounts inside the administraive unit and configure all emergency access accounts and the solution owner as a user administrator of this AU. (Solution owner is the person responsible for creating and maintaining the emergency access accounts.)
+Place all emergency access accounts inside the administrative unit and configure all emergency access accounts and the solution owner as a user administrator of this AU. (Solution owner is the person responsible for creating and maintaining the emergency access accounts.)
 
 This prevents any administrator other than the User Administrators scoped to this AU from modifying or deleting these accounts, including other Global Administrators.
 
@@ -251,9 +251,10 @@ This is a high-level overview of the required infrastructure. Refer to Microsoft
 ## Conditional Access Policy Exclusion
 
 Review each Conditional Access policy and add both emergency access accounts (or the dedicated security group) under excluded users. During the testing phase, confirm via the sign-in logs that no Conditional Access policies were applied to these accounts.
+
 If Conditional Access policies are managed as Policy as Code (PaC), these exclusions can be applied programmatically within the relevant repository.
 
-## Global administrator Role Assignment
+## Global Administrator Role Assignment
 
 Once all other configuration steps are complete and the accounts are ready for use, assign the Global Administrator role via the Roles section in Microsoft Entra. Ensure the assignment is made without creating or adding to a scope.
 
@@ -288,7 +289,7 @@ The implementation described in this repository helps mitigate several common ri
 | Administrative account compromise | Restricted Management Administrative Unit |
 | Insider threat | Alerting, auditing, and Restricted Management Administrative Unit |
 
-## Compliance Alignment
+# Compliance Alignment
 
 This implementation supports controls aligned with the following industry frameworks:
 
