@@ -1,10 +1,8 @@
 # Microsoft Entra Emergency Access Accounts
 
-## Overview
+> This repository provides a complete reference architecture for implementing Microsoft Entra Emergency Access ("Break Glass") accounts. It covers threat modelling, Microsoft best practices, a recommended implementation incorporating Restricted Management Administrative Units, and operational procedures for monitoring, testing, and incident response. This implementation supports controls aligned with NIST SP 800-63B, ISO 27001 Annex A.9, and CIS Controls 5 and 6.
 
-This repository provides guidance, configuration recommendations, and operational procedures for implementing Microsoft Entra Emergency Access Accounts (commonly known as "Break Glass" accounts).
-
-The goal of this repository is to provide a secure, resilient, and auditable implementation aligned with Microsoft recommendations while incorporating additional operational safeguards.
+**Last Updated:** May 2026
 
 ---
 
@@ -26,7 +24,9 @@ The following threats are considered:
 - Loss of authentication devices
 - Tenant-wide lockout scenarios
 
-Each of these is threat vectors are mitigated by one or more of the features of properly configured Emergency Access Accounts. **Not covered in Microsoft best practice is the accidental account deletion/modification which I have added and is being controlled by Restricted Management Administrative Units. Check that section out for more detail!**
+Each of these is threat vectors are mitigated by one or more of the features of properly configured Emergency Access Accounts.
+
+> **Note:** Accidental account deletion and modification are not covered in the standard Microsoft best practice guidance. This implementation addresses these risks through the use of **Restricted Management Administrative Units (RMAUs)**, which prevent unauthorised modification or deletion by any administrator, including other Global Administrators. See the [Restricted Management Administrative Unit](#restricted-management-administrative-unit) section for full details.
 
 ---
 
@@ -34,7 +34,7 @@ Each of these is threat vectors are mitigated by one or more of the features of 
 
 ## Purpose
 
-These are the best practices outlined by Microsoft for Emergency Access accounts. You should be familiar with these concepts and use them as a starting point to configure your Emergency Access accounts with the desired trade offs that suit your security practice. 
+The following section summarises the best practices outlined by Microsoft for Emergency Access accounts. These concepts should serve as the foundation for configuring Emergency Access accounts with the appropriate trade-offs for the target security environment.
 
 ---
 
@@ -164,18 +164,20 @@ Any use of an emergency access account should trigger a formal review to confirm
 
 ## Summary Checklist
 
-- [ ] Maintain at least two emergency access accounts.
-- [ ] Use cloud-only `onmicrosoft.com` accounts.
-- [ ] Assign permanent Global Administrator privileges.
-- [ ] Ensure accounts are not associated with individuals.
-- [ ] Use phishing-resistant MFA (FIDO2 or CBA).
-- [ ] Use authentication methods independent from standard admin accounts.
-- [ ] Restrict usage to secure administrative workstations.
-- [ ] Store credentials securely in separate physical locations.
-- [ ] Exclude accounts from all Conditional Access policies.
-- [ ] Configure real-time monitoring and alerting.
-- [ ] Test accounts at least every 90 days.
-- [ ] Conduct a post-incident review after every use.
+The following checklist can be used as a reference when planning or auditing an Emergency Access account implementation:
+
+1. Maintain at least two emergency access accounts.
+2. Use cloud-only `onmicrosoft.com` accounts.
+3. Assign permanent Global Administrator privileges.
+4. Ensure accounts are not associated with individuals.
+5. Use phishing-resistant MFA (FIDO2 or CBA).
+6. Use authentication methods independent from standard admin accounts.
+7. Restrict usage to secure administrative workstations.
+8. Store credentials securely in separate physical locations.
+9. Exclude accounts from all Conditional Access policies.
+10. Configure real-time monitoring and alerting.
+11. Test accounts at least every 90 days.
+12. Conduct a post-incident review after every use.
 
 ---
 
@@ -187,15 +189,16 @@ https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/secur
 
 # Recommended Implementation
 
+This section provides a step-by-step implementation guide that builds on the Microsoft best practices above, incorporating additional protections, most notably the use of Restricted Management Administrative Units.
 
 ## Account Configuration
 
-Create two Emergency Access Accounts that are cloud only:
+Create two Emergency Access Accounts that are cloud only. It is advised that these names clearly show what the account is for so using some variation of "emergency" or "break-glass" is typical. An example would be:
 
 - emergencyadmin01@tenant.onmicrosoft.com
 - emergencyadmin02@tenant.onmicrosoft.com
 
-Configure the password to be complex, randomly generated and not expire. I'd also advise removing any character that could be questionable if required to type such as I, l, O or 0. 
+Configure each password to be complex, randomly generated, and set to never expire. Consider excluding visually ambiguous characters (e.g., `I`, `l`, `O`, `0`) to reduce transcription errors during high-pressure scenarios.
 
 ## Authentication Configuration
 
@@ -210,15 +213,17 @@ Configure each account with:
 - Backup FIDO2 Security Key
 - Time-Based One Time Password (TOTP)
 
-For the TOTP, I'd recommend a service that offers a secure shared TOTP solution that is accessible to all users who have access to the emergency access accounts such as Bitwarden. 
+A secure shared TOTP solution accessible to all authorised emergency access users is recommended (e.g., Bitwarden or equivalent enterprise password manager with TOTP support).
 
 ## Emergency Access Security Group
 
-If you're using just two emergency access accounts like most non-global enterprises, personally I'd skip this step. Excluding two seperate accounts from conditional access and other policies is effectively the same amount of effort and excluding one group. If you've got more than two accounts or might expand to more, you should set this up now.
+If you're using just two emergency access accounts like most non-global enterprises, personally I'd skip this step. Excluding two seperate accounts from conditional access and other policies is effectively the same amount of effort as excluding one group. If you've got more than two accounts or might expand to more, you should set this up now.
 
 ## Restricted Management Administrative Unit
 
-Create a dedicated administrative unit and select the restricted management on the creation page. (This requires P1 license for each administrator)
+> **This is an extended protection beyond the standard Microsoft baseline.** Restricted Management Administrative Units (RMAU) prevent any administrator, including other Global Administrators, from modifying or deleting emergency access accounts without explicit scope. This mitigates risks of accidental deletion, accidental modification, and insider threats that are not addressed by the default Microsoft guidance.
+
+>**Note:** Global Administrators or Privileged Role Administrators are able to add themselves to this RMAU however this would have to be intentional and you can set up alerting on this as well.
 
 ```
 AU-EmergencyAccess
