@@ -289,43 +289,12 @@ The implementation described in this repository helps mitigate several common ri
 | Insider threat | Alerting, auditing, and Restricted Management Administrative Unit |
 
 ## Compliance Alignment
-This implementation supports controls aligned with the following industry frameworks:
-|
- Framework 
-|
- Relevant Controls 
-|
-|
------------
-|
--------------------
-|
-|
-**
-NIST SP 800-63B
-**
-|
- Authentication assurance levels and phishing-resistant authenticators 
-|
-|
-**
-ISO 27001
-**
-|
- Annex A.9 — Access Control 
-|
-|
-**
-CIS Controls v8
-**
-|
- Control 5 (Account Management), Control 6 (Access Control Management) 
-|
-|
-**
-SOC 2
-**
-|
- CC6.1 — Logical and Physical Access Controls 
-|
 
+This implementation supports controls aligned with the following industry frameworks:
+
+| Framework | Relevant Controls |
+|-----------|-------------------|
+| **NIST SP 800-63B** | Authentication assurance levels and phishing-resistant authenticators |
+| **ISO 27001** | Annex A.9 — Access Control |
+| **CIS Controls v8** | Control 5 (Account Management), Control 6 (Access Control Management) |
+| **SOC 2** | CC6.1 — Logical and Physical Access Controls |
