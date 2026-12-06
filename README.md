@@ -6,23 +6,10 @@ If Conditional Access, MFA or federation breaks, emergency access accounts are h
 
 ## How it fits together
 
-```mermaid
-flowchart TB
-    CA["<b>Conditional Access</b><br/>Excluded from<br/>every policy"]
-    subgraph RMAU["Restricted management administrative unit"]
-        direction LR
-        A1["<b>emergencyadmin01</b><br/>Global Administrator<br/>Permanent assignment<br/>Passkey or certificate"]
-        A2["<b>emergencyadmin02</b><br/>Global Administrator<br/>Permanent assignment<br/>Passkey or certificate"]
-    end
-    subgraph ALERT["Alerting"]
-        direction LR
-        LOGS["<b>Entra ID logs</b><br/>Sign-in and audit logs"] --> LA["<b>Log Analytics workspace</b>"]
-        LA --> AR["<b>Alert rules</b><br/>Sign-ins, roles,<br/>auth methods, RMAU role"]
-        AR --> AG["<b>Action group</b><br/>Email, SMS,<br/>voice or app push"]
-    end
-    CA -. excludes .- RMAU
-    RMAU -- activity --> ALERT
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-fits-together-dark.svg">
+  <img alt="Two emergency access accounts in a restricted management administrative unit, excluded from Conditional Access, with sign-in and audit logs feeding alert rules and an action group" src="assets/how-it-fits-together-light.svg">
+</picture>
 
 ## My recommendations
 
